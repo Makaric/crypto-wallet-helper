@@ -7,13 +7,14 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <div class="crt-vignette"></div>
     <div class="scanlines"></div>
     <div class="terminal">
         <header class="terminal-header">
             <span class="dot red"></span>
             <span class="dot yellow"></span>
             <span class="dot green"></span>
-            <span class="terminal-title">NEXUS_DECODER v1.0</span>
+            <h1 class="glitch-title" data-text="NEXUS_DECODER">NEXUS_DECODER</h1>
         </header>
 
         <main class="terminal-body">
@@ -41,6 +42,10 @@
                 <div class="result-line">
                     <span class="label">STATUS:</span>
                     <span id="status" class="value"></span>
+                </div>
+                <div class="result-line">
+                    <span class="label">MATCH:</span>
+                    <span id="matchCount" class="value"></span>
                 </div>
             </div>
 

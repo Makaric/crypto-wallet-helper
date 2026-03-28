@@ -7,83 +7,92 @@ class NexusDecoder {
   constructor() {
     this.networks = [
       {
-        name: 'Ethereum',
-        symbol: 'ETH',
-        type: 'ERC-20 / Hex Address',
-        pattern: /^0x[0-9a-fA-F]{40}$/
+        name: 'EVM',
+        chains: 'ETH / BSC / Polygon',
+        type: 'Hex Address (ERC-20)',
+        pattern: /^0x[a-fA-F0-9]{40}$/
       },
       {
         name: 'Bitcoin',
-        symbol: 'BTC',
+        chains: 'BTC',
         type: 'Legacy (P2PKH)',
-        pattern: /^1[1-9A-HJ-NP-Za-km-z]{25,34}$/
+        pattern: /^1[a-km-zA-HJ-NP-Z1-9]{25,34}$/
       },
       {
         name: 'Bitcoin',
-        symbol: 'BTC',
+        chains: 'BTC',
         type: 'SegWit (P2SH)',
-        pattern: /^3[1-9A-HJ-NP-Za-km-z]{25,34}$/
+        pattern: /^3[a-km-zA-HJ-NP-Z1-9]{25,34}$/
       },
       {
         name: 'Bitcoin',
-        symbol: 'BTC',
-        type: 'Bech32 (Native SegWit)',
-        pattern: /^bc1[a-zA-HJ-NP-Z0-9]{25,62}$/
+        chains: 'BTC',
+        type: 'Native SegWit (Bech32)',
+        pattern: /^bc1[a-zA-HJ-NP-Z0-9]{39,59}$/
+      },
+      {
+        name: 'TRON',
+        chains: 'TRX',
+        type: 'Base58 Address',
+        pattern: /^T[A-Za-z1-9]{33}$/
       },
       {
         name: 'Solana',
-        symbol: 'SOL',
+        chains: 'SOL',
         type: 'Base58 Address',
         pattern: /^[1-9A-HJ-NP-Za-km-z]{32,44}$/
       },
       {
-        name: 'TRON',
-        symbol: 'TRX',
-        type: 'Base58 Address',
-        pattern: /^T[1-9A-HJ-NP-Za-km-z]{33}$/
-      },
-      {
         name: 'XRP Ledger',
-        symbol: 'XRP',
+        chains: 'XRP',
         type: 'Classic Address',
         pattern: /^r[1-9A-HJ-NP-Za-km-z]{24,34}$/
       },
       {
         name: 'Dogecoin',
-        symbol: 'DOGE',
+        chains: 'DOGE',
         type: 'P2PKH Address',
         pattern: /^D[5-9A-HJ-NP-U][1-9A-HJ-NP-Za-km-z]{32}$/
       },
       {
         name: 'Litecoin',
-        symbol: 'LTC',
+        chains: 'LTC',
         type: 'SegWit Address',
         pattern: /^ltc1[a-zA-HJ-NP-Z0-9]{25,62}$/
       },
       {
         name: 'Litecoin',
-        symbol: 'LTC',
+        chains: 'LTC',
         type: 'Legacy Address',
         pattern: /^[LM][1-9A-HJ-NP-Za-km-z]{26,34}$/
       }
     ];
   }
 
-  decode(address) {
+  /**
+   * Returns array of all matching networks for a given address.
+   * Some addresses (e.g. Base58) may match multiple chains.
+   */
+  identify(address) {
     const trimmed = address.trim();
-    if (!trimmed) return null;
+    if (!trimmed) return [];
 
-    for (const net of this.networks) {
-      if (net.pattern.test(trimmed)) {
-        return {
-          network: `${net.name} (${net.symbol})`,
-          type: net.type,
-          status: 'FORMAT_VALID'
-        };
-      }
-    }
+    return this.networks
+      .filter(net => net.pattern.test(trimmed))
+      .map(net => ({
+        network: net.name,
+        chains: net.chains,
+        type: net.type,
+        status: 'FORMAT_VALID'
+      }));
+  }
 
-    return null;
+  /**
+   * Returns first match (primary detection) or null.
+   */
+  decode(address) {
+    const matches = this.identify(address);
+    return matches.length > 0 ? matches[0] : null;
   }
 }
 
@@ -97,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const networkName = document.getElementById('networkName');
   const addrType = document.getElementById('addrType');
   const status = document.getElementById('status');
+  const matchCount = document.getElementById('matchCount');
 
   input.addEventListener('input', () => {
     const val = input.value.trim();
@@ -108,12 +118,20 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const match = decoder.decode(val);
+    const matches = decoder.identify(val);
 
-    if (match) {
-      networkName.textContent = match.network;
-      addrType.textContent = match.type;
-      status.textContent = match.status;
+    if (matches.length > 0) {
+      const primary = matches[0];
+      networkName.textContent = `${primary.network} (${primary.chains})`;
+      addrType.textContent = primary.type;
+      status.textContent = primary.status;
+
+      if (matchCount) {
+        matchCount.textContent = matches.length > 1
+          ? `+${matches.length - 1} possible`
+          : 'exact';
+      }
+
       result.classList.remove('hidden');
       result.classList.add('detected');
       unknown.classList.add('hidden');
