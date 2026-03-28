@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Decoder — Crypto Wallet Helper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanlines"></div>
+    <div class="terminal">
+        <header class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">NEXUS_DECODER v1.0</span>
+        </header>
+
+        <main class="terminal-body">
+            <div class="prompt-line">
+                <span class="prompt">&gt; PASTE_WALLET_ADDRESS:</span>
+            </div>
+            <input
+                type="text"
+                id="addressInput"
+                class="address-input"
+                placeholder="0x... / bc1... / T... / ..."
+                autocomplete="off"
+                spellcheck="false"
+            >
+
+            <div id="result" class="result hidden">
+                <div class="result-line">
+                    <span class="label">NETWORK:</span>
+                    <span id="networkName" class="value"></span>
+                </div>
+                <div class="result-line">
+                    <span class="label">TYPE:</span>
+                    <span id="addrType" class="value"></span>
+                </div>
+                <div class="result-line">
+                    <span class="label">STATUS:</span>
+                    <span id="status" class="value"></span>
+                </div>
+            </div>
+
+            <div id="unknown" class="unknown hidden">
+                <span class="prompt error">&gt; UNKNOWN_SIGNAL. CHECK_ADDRESS.</span>
+            </div>
+
+            <div class="hint">
+                <span class="prompt dim">&gt; Supported: ETH · BTC · SOL · TRX · XRP · DOGE · LTC</span>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
