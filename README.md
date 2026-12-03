@@ -2,20 +2,20 @@
 
 > *«Кто владеет своими ключами — владеет собой.»*
 
-Cyberpunk terminal that identifies crypto networks by wallet address using pure Regex. Zero dependencies.
+A cyberpunk terminal that suggests possible crypto address formats using regular expressions. It runs entirely in your browser, with no dependencies or API calls.
 
 ## Features
 
-- **Instant detection** — paste an address, get the network in real time
-- **Multi-chain** — ETH, BTC (Legacy/SegWit/Bech32), SOL, TRX, XRP, DOGE, LTC
+- **Instant format matching** — paste a public address to see the first matching format and whether other patterns also match
+- **Multiple address families** — EVM, Bitcoin, Solana, TRON, XRP Ledger, Dogecoin, and Litecoin
 - **Zero dependencies** — Vanilla JS, no frameworks, no API calls
 - **Terminal UI** — dark theme, neon glow, scanlines, monospace font
 
-## Supported Networks
+## Recognized address formats
 
-| Network | Prefix | Example |
+| Address format | Prefix | Example |
 |---------|--------|---------|
-| Ethereum (ETH) | `0x` | `0x4A88CEA080F9A2e60324799EF91400d13aEE439a` |
+| EVM (e.g. Ethereum, BNB Smart Chain, Polygon) | `0x` | `0x4A88CEA080F9A2e60324799EF91400d13aEE439a` |
 | Bitcoin Legacy | `1` | `1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa` |
 | Bitcoin SegWit | `3` | `3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy` |
 | Bitcoin Bech32 | `bc1` | `bc1q6gdlptzwhdqnrt2n96hjfws50seplkmmxurh3v` |
@@ -31,7 +31,13 @@ Cyberpunk terminal that identifies crypto networks by wallet address using pure 
 git clone https://github.com/Makaric/crypto-wallet-helper.git
 ```
 
-Open `index.html` in browser. Paste any address. Done.
+Open `index.html` in your browser and paste a public address. Never paste a private key or recovery phrase.
+
+## What the result means
+
+`FORMAT_VALID` means the input matched a pattern. The tool does not verify checksums, check whether the address exists on-chain, look up balances, or verify ownership. A single pattern match is not proof that an address is valid.
+
+Some formats overlap. For example, a `0x` address cannot distinguish Ethereum from BNB Smart Chain or Polygon. Do not use the result to choose a transfer network; confirm the network with the recipient or wallet provider.
 
 ## License
 
