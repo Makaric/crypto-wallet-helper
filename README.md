@@ -4,6 +4,8 @@
 
 A cyberpunk terminal that suggests possible crypto address formats using regular expressions. It runs entirely in your browser, with no dependencies or API calls.
 
+**[Live Demo](https://makaric.github.io/crypto-wallet-helper/)**
+
 ## Features
 
 - **Instant format matching** — paste a public address to see the first matching format and whether other patterns also match
